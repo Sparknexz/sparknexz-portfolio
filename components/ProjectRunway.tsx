@@ -80,6 +80,7 @@ export default function ProjectRunway({ onOpenKitModal }: ProjectRunwayProps) {
           <div className="flex flex-wrap items-center gap-2" id="categoryFilterGroup">
             <button
               onClick={() => setActiveCategory('all')}
+              data-cat="all"
               className={`filter-pill px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeCategory === 'all'
                   ? 'bg-obsidian text-white shadow-xs'
@@ -90,33 +91,36 @@ export default function ProjectRunway({ onOpenKitModal }: ProjectRunwayProps) {
             </button>
             <button
               onClick={() => setActiveCategory('ai')}
+              data-cat="ai"
               className={`filter-pill px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeCategory === 'ai'
                   ? 'bg-obsidian text-white shadow-xs'
                   : 'bg-white text-stone-700 border border-hairline hover:border-cobalt hover:text-cobalt'
               }`}
             >
-              AI &amp; Data Science (4)
+              Agentic AI &amp; Multimodal (4)
             </button>
             <button
               onClick={() => setActiveCategory('fullstack')}
+              data-cat="fullstack"
               className={`filter-pill px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeCategory === 'fullstack'
                   ? 'bg-obsidian text-white shadow-xs'
                   : 'bg-white text-stone-700 border border-hairline hover:border-cobalt hover:text-cobalt'
               }`}
             >
-              Full-Stack Web (4)
+              Next-Gen Full-Stack &amp; Edge (4)
             </button>
             <button
               onClick={() => setActiveCategory('security')}
+              data-cat="security"
               className={`filter-pill px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeCategory === 'security'
                   ? 'bg-obsidian text-white shadow-xs'
                   : 'bg-white text-stone-700 border border-hairline hover:border-cobalt hover:text-cobalt'
               }`}
             >
-              Cybersecurity &amp; Cloud (2)
+              Cybersecurity &amp; Privacy (2)
             </button>
           </div>
 
@@ -125,7 +129,7 @@ export default function ProjectRunway({ onOpenKitModal }: ProjectRunwayProps) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Python, React, AI, Clinic..."
+              placeholder="Search LangGraph, CRDT, PQC, Honeypot, FastAPI..."
               className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-hairline text-xs font-medium text-obsidian focus:outline-none focus:border-cobalt"
             />
             <svg
@@ -223,7 +227,7 @@ export default function ProjectRunway({ onOpenKitModal }: ProjectRunwayProps) {
           /* Empty Search State */
           <div id="noProjectsState" className="text-center py-12 bg-white rounded-3xl border border-hairline">
             <p className="font-display font-bold text-lg text-obsidian">No matching project kits found</p>
-            <p className="text-xs text-stone-500 mt-1">Try searching for Python, React, AI, or reset filters.</p>
+            <p className="text-xs text-stone-500 mt-1">Try searching for LangGraph, CRDT, PQC, Honeypot, FastAPI, or reset filters.</p>
             <button
               onClick={resetFilters}
               className="mt-4 px-5 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold"

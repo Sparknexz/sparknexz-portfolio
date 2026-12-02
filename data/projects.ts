@@ -11,81 +11,81 @@ export const projectsData: ProjectKit[] = [
   {
     id: 'KIT-01',
     category: 'ai',
-    domainLabel: 'AI & Data Science',
-    title: 'AI Resume Analyzer & ATS Job Matcher',
-    desc: 'NLP-powered resume parser that scores candidate CVs against job descriptions, extracts skill gaps, and recommends tailored roles.',
-    stack: ['Python', 'Streamlit', 'NLP', 'SQLite']
+    domainLabel: 'Agentic AI & Multimodal',
+    title: 'Autonomous Codebase Bug-Fixer & PR Reviewer Agent',
+    desc: 'AST-driven multi-agent system that inspects GitHub repositories, detects security vulnerabilities and logic bugs, and generates verified code patches with unit tests.',
+    stack: ['Python', 'LangGraph', 'React', 'SQLite']
   },
   {
     id: 'KIT-02',
     category: 'ai',
-    domainLabel: 'AI & Data Science',
-    title: 'Phishing URL & Fake News Detection System',
-    desc: 'Dual-model machine learning classifier inspecting 30+ lexical URL features and article credibility with a live web dashboard.',
-    stack: ['Python', 'Scikit-Learn', 'Flask', 'Chart.js']
+    domainLabel: 'Agentic AI & Multimodal',
+    title: 'Local-First Vernacular Voice RAG Assistant (Tamil + English)',
+    desc: 'Offline Edge-AI study assistant that answers spoken Tamil and Tanglish queries from college PDFs with exact page citations using local Small Language Models.',
+    stack: ['Python', 'Whisper', 'Ollama', 'Streamlit']
   },
   {
     id: 'KIT-03',
     category: 'ai',
-    domainLabel: 'AI & Data Science',
-    title: 'Smart Crop Leaf Disease & Yield Predictor',
-    desc: 'CNN image classifier diagnosing 25+ crop leaf diseases from leaf photos with organic and chemical treatment suggestions.',
-    stack: ['TensorFlow', 'React', 'FastAPI', 'Python']
+    domainLabel: 'Agentic AI & Multimodal',
+    title: 'Deepfake Audio & Real-Time Screen-Share Scam Detector',
+    desc: 'Real-time fraud shield combining MFCC vocal spectrogram analysis for AI voice cloning detection and OCR screen-overlay alerts for fake UPI/banking scams.',
+    stack: ['Python', 'PyTorch', 'Librosa', 'FastAPI']
   },
   {
     id: 'KIT-04',
     category: 'ai',
-    domainLabel: 'AI & Data Science',
-    title: 'Customer Churn & Sales Forecasting Dashboard',
-    desc: 'Predictive analytics web app identifying high-risk churn customers and forecasting quarterly revenue using Random Forest models.',
-    stack: ['Python', 'Pandas', 'React', 'Recharts']
+    domainLabel: 'Agentic AI & Multimodal',
+    title: 'Micro-Expression & Cognitive Load Interview Analyzer',
+    desc: 'Computer-vision proctoring engine tracking eye-gaze vectors, facial action units, and tab-switch telemetry to score candidate stress and integrity metrics.',
+    stack: ['Python', 'MediaPipe', 'OpenCV', 'React']
   },
   {
     id: 'KIT-05',
     category: 'fullstack',
-    domainLabel: 'Full-Stack Web',
-    title: 'Multi-Role Service & Technician Dispatch App',
-    desc: '3-role web portal (Customer, Admin, Technician) with live booking assignment, inventory logs, and OTP job verification.',
-    stack: ['React', 'Node.js', 'Express', 'MySQL']
+    domainLabel: 'Next-Gen Full-Stack',
+    title: 'Local-First Collaborative Whiteboard & Offline Sync Engine',
+    desc: 'Zero-latency multiplayer canvas powered by Conflict-Free Replicated Data Types (CRDTs) and IndexedDB that auto-merges edits seamlessly after offline work.',
+    stack: ['React', 'Yjs CRDT', 'IndexedDB', 'Node.js']
   },
   {
     id: 'KIT-06',
     category: 'fullstack',
-    domainLabel: 'Full-Stack Web',
-    title: 'Smart Clinic Appointment & e-Prescription Portal',
-    desc: 'Clinic management web app with doctor slot scheduling, patient history records, and downloadable PDF digital prescriptions.',
-    stack: ['React', 'Node.js', 'MongoDB', 'Tailwind']
+    domainLabel: 'Next-Gen Full-Stack',
+    title: 'Smart Micro-Grid P2P Solar Energy Trading Simulator',
+    desc: 'Peer-to-peer neighborhood energy marketplace with live IoT smart-meter telemetry, dynamic auction pricing, and automated ledger settlement.',
+    stack: ['Next.js', 'Node.js', 'WebSockets', 'PostgreSQL']
   },
   {
     id: 'KIT-07',
     category: 'fullstack',
-    domainLabel: 'Full-Stack Web',
-    title: 'College Placement & Internship Tracking Portal',
-    desc: 'Campus recruitment platform filtering eligible students by CGPA, tracking drive rounds, and exporting placement reports.',
-    stack: ['Next.js', 'Node.js', 'PostgreSQL', 'Tailwind']
+    domainLabel: 'Next-Gen Full-Stack',
+    title: 'Decentralized Academic Credential & Skill-Graph Verifier',
+    desc: 'Tamper-proof degree and hackathon badge verification portal using SHA-256 cryptographic hashing, Merkle tree proofs, and instant QR code validation.',
+    stack: ['React', 'Node.js', 'Merkle Tree', 'MongoDB']
   },
   {
     id: 'KIT-08',
     category: 'fullstack',
-    domainLabel: 'Full-Stack Web',
-    title: 'SME Expense Tracker & GST Invoice Generator',
-    desc: 'Cloud accounting web app for small businesses to track cashflow, manage vendor ledgers, and export GST PDF invoices.',
-    stack: ['React', 'Express', 'MySQL', 'PDFKit']
+    domainLabel: 'Next-Gen Full-Stack',
+    title: 'Predictive Cold-Chain & Perishable Spoilage Tracker',
+    desc: 'Supply-chain telemetry web app simulating transit temperature and humidity logs to predict remaining shelf-life and trigger spoilage alerts.',
+    stack: ['React', 'FastAPI', 'Scikit-Learn', 'MySQL']
   },
   {
     id: 'KIT-09',
     category: 'security',
-    domainLabel: 'Cybersecurity & Cloud',
-    title: 'AES-256 Encrypted File Sharing & Document Vault',
-    desc: 'Zero-knowledge secure file transfer portal with client-side AES encryption, time-expiring links, and access audit logs.',
-    stack: ['Node.js', 'React', 'Web Crypto', 'MongoDB']
+    domainLabel: 'Cybersecurity & Privacy',
+    title: 'Post-Quantum Cryptography (PQC) Secure File Vault',
+    desc: 'Quantum-resistant encrypted file-sharing portal implementing NIST-standardized ML-KEM (Kyber) lattice cryptography with zero-knowledge time-expiring links.',
+    stack: ['Python', 'liboqs PQC', 'React', 'SQLite']
   },
   {
     id: 'KIT-10',
     category: 'security',
-    domainLabel: 'Cybersecurity & Cloud',
-    title: 'Real-Time Website Uptime & Security Header Auditor',
-    desc: 'Automated scanner auditing SSL certificate expiry, HTTP security headers (CSP, HSTS), and endpoint response latency.',
-    stack: ['Python', 'Flask', 'SQLite', 'Tailwind']
+    domainLabel: 'Cybersecurity & Privacy',
+    title: 'API Honeypot & Automated Attacker Fingerprinting System',
+    desc: 'Cyber-deception platform deploying decoy REST API endpoints to capture intrusion payloads, fingerprint attacker behavior, and visualize live threat telemetry.',
+    stack: ['Python', 'FastAPI', 'React', 'SQLite']
   }
 ];
