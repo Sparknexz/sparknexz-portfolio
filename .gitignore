@@ -39,3 +39,6 @@ next-env.d.ts
 
 # local tooling
 powershell.cmd
+
+# runtime enquiry submissions
+/storage/enquiries/

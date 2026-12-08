@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/kits/kit-07-verifier-dashboard.svg',
-        width: 960,
-        height: 600,
-        alt: 'KIT-07 Decentralized Credential Verifier Preview',
+        url: '/images/kits/SparkNexz_KIT07_Preview.png',
+        width: 1280,
+        height: 720,
+        alt: 'VeriCred KIT-07 Decentralized Credential Verifier Preview',
       },
     ],
   },
@@ -148,7 +148,7 @@ export default function FreeProjectKitsPage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className={primaryKit.screenshots.length === 1 ? 'max-w-4xl' : 'grid grid-cols-1 md:grid-cols-3 gap-6'}>
                 {primaryKit.screenshots.map((shot) => (
                   <figure
                     key={shot.src}

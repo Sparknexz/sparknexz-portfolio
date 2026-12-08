@@ -11,7 +11,7 @@ interface KitEnquiryFormProps {
 
 export default function KitEnquiryForm({
   kitId = 'KIT-07',
-  kitTitle = 'Decentralized Credential Verifier',
+  kitTitle = 'VeriCred — Decentralized Credential Verifier',
 }: KitEnquiryFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -53,7 +53,11 @@ export default function KitEnquiryForm({
       });
 
       setStatus('submitted');
-      setFeedback('Thank you! Your optional enquiry has been recorded.');
+      setFeedback(
+        data.enquiryId
+          ? `Thank you! Your optional enquiry (${data.enquiryId}) has been saved.`
+          : 'Thank you! Your optional enquiry has been saved.'
+      );
       setName('');
       setEmail('');
       setMessage('');

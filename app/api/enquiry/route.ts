@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import fs from 'fs/promises';
+import path from 'path';
+import crypto from 'crypto';
+
+export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,16 +27,59 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const enquiryId = `ENQ-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+    const receivedAt = new Date().toISOString();
+    const record = {
+      enquiryId,
+      kitId,
+      name,
+      email,
+      message,
+      consent: true,
+      receivedAt,
+    };
+
+    // 1. Persist locally to storage/enquiries/enquiries.jsonl
+    const enquiriesDir = path.join(process.cwd(), 'storage', 'enquiries');
+    const enquiriesFile = path.join(enquiriesDir, 'enquiries.jsonl');
+    await fs.mkdir(enquiriesDir, { recursive: true });
+    await fs.appendFile(enquiriesFile, JSON.stringify(record) + '\n', 'utf8');
+
+    // 2. Optionally deliver to external webhook (e.g. Formspree, CRM, Slack/Discord, email relay)
+    let webhookDelivered = false;
+    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
+    if (webhookUrl) {
+      try {
+        const parsed = new URL(webhookUrl);
+        if (parsed.protocol === 'https:') {
+          const hookRes = await fetch(parsed.toString(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(record),
+          });
+          webhookDelivered = hookRes.ok;
+        }
+      } catch {
+        webhookDelivered = false;
+      }
+    }
+
     return NextResponse.json(
       {
         ok: true,
+        enquiryId,
         kitId,
-        receivedAt: new Date().toISOString(),
-        message: 'Enquiry validated. You can also connect directly via WhatsApp or email.',
+        stored: true,
+        webhookDelivered,
+        receivedAt,
+        message: 'Enquiry saved. You can also connect directly via WhatsApp or email.',
       },
       { status: 200 }
     );
   } catch {
-    return NextResponse.json({ error: 'Invalid request payload.' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Unable to save enquiry. Please contact SparkNexz directly via WhatsApp or email.' },
+      { status: 500 }
+    );
   }
 }

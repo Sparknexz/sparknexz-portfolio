@@ -33,8 +33,8 @@ export function generateMetadata({ params }: KitDetailPageProps): Metadata {
         ? [
             {
               url: kit.screenshots[0].src,
-              width: 960,
-              height: 600,
+              width: 1280,
+              height: 720,
               alt: kit.screenshots[0].alt,
             },
           ]
@@ -199,7 +199,7 @@ export default function KitDetailPage({ params }: KitDetailPageProps) {
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mb-6">
               Project Preview Screenshots
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className={kit.screenshots.length === 1 ? 'max-w-4xl' : 'grid grid-cols-1 md:grid-cols-3 gap-6'}>
               {kit.screenshots.map((shot) => (
                 <figure
                   key={shot.src}
