@@ -24,6 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sparknexz.com'),
   title: 'SparkNexz — Digital Product Engineering & Final-Year Project Kits',
   description: 'SparkNexz engineers high-converting websites, custom full-stack web applications, and ready-to-submit final-year engineering & MCA project kits.',
   keywords: [

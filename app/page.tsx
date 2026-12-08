@@ -7,6 +7,7 @@ import VelocityMarquee from '@/components/VelocityMarquee';
 import LiveWorkShowcase from '@/components/LiveWorkShowcase';
 import BlueprintMorph from '@/components/BlueprintMorph';
 import ProjectRunway from '@/components/ProjectRunway';
+import StartBuildingFreeSection from '@/components/StartBuildingFreeSection';
 import PricingSection from '@/components/PricingSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -86,6 +87,9 @@ export default function HomePage() {
 
         {/* 4. Horizontal Project Runway (10 Final-Year Kits) */}
         <ProjectRunway onOpenKitModal={(proj) => setActiveModalProject(proj)} />
+
+        {/* 4B. Start Building for Free (Open Sample Kit) */}
+        <StartBuildingFreeSection />
 
         {/* 5. Transparent Pricing (Audience Toggle) */}
         <PricingSection onPrefillBrief={handlePrefillBrief} />

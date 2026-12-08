@@ -1,0 +1,59 @@
+<svg width="960" height="600" viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="600" rx="24" fill="#FAF9F6"/>
+  <rect x="24" y="24" width="912" height="552" rx="20" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="2"/>
+  <rect x="24" y="24" width="912" height="48" rx="20" fill="#F8FAFC"/>
+  <rect x="24" y="56" width="912" height="16" fill="#F8FAFC"/>
+  <line x1="24" y1="72" x2="936" y2="72" stroke="#ECEAE4" stroke-width="1.5"/>
+  <circle cx="54" cy="48" r="6" fill="#EF4444" fill-opacity="0.75"/>
+  <circle cx="74" cy="48" r="6" fill="#F59E0B" fill-opacity="0.75"/>
+  <circle cx="94" cy="48" r="6" fill="#10B981" fill-opacity="0.75"/>
+  <text x="480" y="52" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="11" font-weight="600">Instant Employer &amp; University Verification Portal</text>
+
+  <rect x="64" y="108" width="420" height="426" rx="18" fill="#FAF9F6" stroke="#ECEAE4" stroke-width="1.5"/>
+  <rect x="92" y="136" width="128" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="156" y="152" text-anchor="middle" fill="#059669" font-family="monospace" font-size="10" font-weight="700">CRYPTOGRAPHICALLY VALID</text>
+  <text x="92" y="192" fill="#111215" font-family="sans-serif" font-size="22" font-weight="800">Credential Verified</text>
+  <text x="92" y="216" fill="#57534E" font-family="sans-serif" font-size="13">Leaf hash matches the anchored Merkle Root.</text>
+
+  <rect x="92" y="242" width="364" height="68" rx="12" fill="#FFFFFF" stroke="#ECEAE4"/>
+  <text x="110" y="266" fill="#64748B" font-family="monospace" font-size="10" font-weight="700">HOLDER &amp; DEGREE</text>
+  <text x="110" y="290" fill="#111215" font-family="sans-serif" font-size="14" font-weight="700">Ananya Krishnan • B.E. Computer Science</text>
+
+  <rect x="92" y="324" width="364" height="68" rx="12" fill="#FFFFFF" stroke="#ECEAE4"/>
+  <text x="110" y="348" fill="#64748B" font-family="monospace" font-size="10" font-weight="700">PROOF DIGEST</text>
+  <text x="110" y="372" fill="#1D4ED8" font-family="monospace" font-size="12" font-weight="700">sha256:8f4c91e2...48b2a (2 sibling hashes)</text>
+
+  <rect x="92" y="408" width="364" height="96" rx="12" fill="#111215"/>
+  <text x="110" y="434" fill="#38BDF8" font-family="monospace" font-size="10" font-weight="700">TAMPER DETECTION TEST</text>
+  <text x="110" y="458" fill="#E2E8F0" font-family="monospace" font-size="11">• Original payload → Root match: TRUE</text>
+  <text x="110" y="480" fill="#FCA5A5" font-family="monospace" font-size="11">• 1-char edit test → Root match: FALSE</text>
+
+  <!-- Right side QR card -->
+  <rect x="520" y="108" width="376" height="426" rx="18" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="1.5"/>
+  <text x="708" y="146" text-anchor="middle" fill="#111215" font-family="sans-serif" font-size="16" font-weight="800">QR Verification Token</text>
+  <rect x="608" y="174" width="200" height="200" rx="16" fill="#FAF9F6" stroke="#1D4ED8" stroke-width="2"/>
+  <!-- Stylized QR Grid -->
+  <rect x="632" y="198" width="44" height="44" rx="6" fill="#111215"/>
+  <rect x="642" y="208" width="24" height="24" rx="3" fill="#FFFFFF"/>
+  <rect x="648" y="214" width="12" height="12" fill="#1D4ED8"/>
+
+  <rect x="740" y="198" width="44" height="44" rx="6" fill="#111215"/>
+  <rect x="750" y="208" width="24" height="24" rx="3" fill="#FFFFFF"/>
+  <rect x="756" y="214" width="12" height="12" fill="#1D4ED8"/>
+
+  <rect x="632" y="306" width="44" height="44" rx="6" fill="#111215"/>
+  <rect x="642" y="316" width="24" height="24" rx="3" fill="#FFFFFF"/>
+  <rect x="648" y="322" width="12" height="12" fill="#1D4ED8"/>
+
+  <rect x="692" y="204" width="14" height="14" fill="#1D4ED8"/>
+  <rect x="712" y="220" width="14" height="14" fill="#111215"/>
+  <rect x="692" y="254" width="34" height="16" fill="#111215"/>
+  <rect x="640" y="264" width="32" height="16" fill="#0284C7"/>
+  <rect x="740" y="264" width="38" height="22" fill="#111215"/>
+  <rect x="698" y="294" width="28" height="28" fill="#1D4ED8"/>
+  <rect x="744" y="310" width="34" height="34" fill="#111215"/>
+
+  <text x="708" y="410" text-anchor="middle" fill="#57534E" font-family="sans-serif" font-size="12">Scan or paste JSON proof to validate</text>
+  <rect x="576" y="438" width="264" height="44" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="708" y="465" text-anchor="middle" fill="#1D4ED8" font-family="monospace" font-size="12" font-weight="700">SNX-2026-0418.proof.json</text>
+</svg>
