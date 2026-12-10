@@ -164,7 +164,7 @@ export default function BlueprintMorph() {
                   >
                     {activeArchLayer === 'frontend' && (
                       <>
-                        // Responsive Component Layer<br />
+                        {'// Responsive Component Layer'}<br />
                         &lt;AppShell auth=&quot;JWT_RoleGuard&quot;&gt;<br />
                         &nbsp;&nbsp;&lt;DashboardMetrics realtime /&gt;<br />
                         &nbsp;&nbsp;&lt;WhatsAppLeadWebhook /&gt;<br />
@@ -173,7 +173,7 @@ export default function BlueprintMorph() {
                     )}
                     {activeArchLayer === 'backend' && (
                       <>
-                        // REST API &amp; Business Logic<br />
+                        {'// REST API & Business Logic'}<br />
                         POST /api/v1/leads/capture<br />
                         → Validate Schema + RateLimit<br />
                         → Trigger Instant Notification
@@ -181,7 +181,7 @@ export default function BlueprintMorph() {
                     )}
                     {activeArchLayer === 'database' && (
                       <>
-                        // Normalized Relational Schema<br />
+                        {'// Normalized Relational Schema'}<br />
                         users (id, role, email, hash)<br />
                         bookings (id, status, slot_time)<br />
                         audit_logs (id, event, created_at)

@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { MotionConfig } from 'framer-motion';
+import { SmoothScrollProvider } from '@/components/motion/MotionPrimitives';
+import AmbientBackground from '@/components/background/AmbientBackground';
+import PageTransition from '@/components/motion/PageTransition';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
   display: 'swap',
 });
 
-const syne = Syne({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -24,23 +28,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sparknexz.com'),
-  title: 'SparkNexz — Digital Product Engineering & Final-Year Project Kits',
-  description: 'SparkNexz engineers high-converting websites, custom full-stack web applications, and ready-to-submit final-year engineering & MCA project kits.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.sparknexz.in'),
+  title: 'SparkNexz — Engineering What’s Next | Digital Technology Studio',
+  description:
+    'Independent digital technology studio in Erode, Tamil Nadu. High-performance websites, custom web applications, booking systems, startup MVPs, and final-year engineering project kits.',
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: '/favicon.svg',
+  },
   keywords: [
-    'web engineering',
-    'full-stack apps',
-    'final year project kits',
     'SparkNexz',
+    'digital technology studio',
+    'web engineering',
+    'custom web applications',
+    'Next.js development studio',
     'Erode web development',
-    'React Next.js apps',
-    'MCA final year projects',
-    'CSE engineering projects'
+    'final year project kits',
+    'MCA CSE project kits',
   ],
   openGraph: {
-    title: 'SparkNexz — Digital Product Engineering & Final-Year Project Kits',
-    description: 'SparkNexz engineers high-converting websites, custom full-stack web applications, and ready-to-submit final-year engineering & MCA project kits.',
+    title: 'SparkNexz — Engineering What’s Next',
+    description:
+      'From high-performance websites to intelligent software, SparkNexz engineers digital experiences built around real business needs.',
     type: 'website',
+    url: 'https://www.sparknexz.in',
   },
 };
 
@@ -50,11 +63,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth dark">
       <body
-        className={`${plusJakartaSans.variable} ${syne.variable} ${jetbrainsMono.variable} editorial-grid text-obsidian antialiased selection:bg-cobalt selection:text-white overflow-x-hidden font-sans`}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-void text-ink antialiased selection:bg-cyan/25 selection:text-cyan overflow-x-hidden font-sans`}
       >
-        {children}
+        <MotionConfig reducedMotion="user">
+          <SmoothScrollProvider>
+            <AmbientBackground />
+            <PageTransition>{children}</PageTransition>
+          </SmoothScrollProvider>
+        </MotionConfig>
       </body>
     </html>
   );

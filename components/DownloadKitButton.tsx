@@ -32,7 +32,6 @@ export default function DownloadKitButton({
     setStatus('downloading');
     setErrorMessage('');
 
-    // Track download button click separately from download response
     trackKitEvent('kit_download_click', {
       kitId,
       kitTitle,
@@ -70,7 +69,6 @@ export default function DownloadKitButton({
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 
-      // Track successful download response separately
       trackKitEvent('kit_download_success', {
         kitId,
         kitTitle,
@@ -81,7 +79,6 @@ export default function DownloadKitButton({
       setStatus('success');
       setTimeout(() => setStatus('idle'), 4000);
     } catch {
-      // Fallback for cross-origin object storage redirects without CORS headers
       try {
         const anchor = document.createElement('a');
         anchor.href = apiEndpoint;
@@ -112,7 +109,7 @@ export default function DownloadKitButton({
         onClick={handleDownload}
         disabled={status === 'downloading'}
         aria-busy={status === 'downloading'}
-        className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-dark disabled:opacity-75 text-white text-sm font-bold shadow-md shadow-cobalt/20 transition-all focus:outline-none focus:ring-2 focus:ring-cobalt focus:ring-offset-2 ${className}`}
+        className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cyan hover:bg-white disabled:opacity-75 text-void text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${className}`}
       >
         {status === 'downloading' ? (
           <>
@@ -134,13 +131,13 @@ export default function DownloadKitButton({
 
       <div aria-live="polite" className="min-h-[18px] mt-1.5">
         {status === 'error' && errorMessage && (
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-red-600">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-400">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{errorMessage}</span>
           </p>
         )}
         {status === 'success' && (
-          <p className="text-[11px] font-mono text-sage font-semibold">
+          <p className="text-[11px] font-mono text-success font-medium">
             ✓ {archiveFilename} downloaded. No login required.
           </p>
         )}

@@ -89,3 +89,16 @@ export const projectsData: ProjectKit[] = [
     stack: ['Python', 'FastAPI', 'React', 'SQLite']
   }
 ];
+
+export function getProjectSlug(kit: ProjectKit): string {
+  return `${kit.id.toLowerCase()}-${kit.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')}`;
+}
+
+export function getProjectBySlug(slug: string): ProjectKit | undefined {
+  return projectsData.find(
+    (kit) => getProjectSlug(kit) === slug || kit.id.toLowerCase() === slug.toLowerCase()
+  );
+}

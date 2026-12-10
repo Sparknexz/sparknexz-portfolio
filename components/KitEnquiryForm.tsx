@@ -73,13 +73,13 @@ export default function KitEnquiryForm({
   )}`;
 
   return (
-    <div className="bg-white rounded-3xl border border-hairline shadow-lg shadow-stone-200/40 p-6 sm:p-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-hairline">
+    <div className="bg-navy/85 rounded-2xl border border-subtle p-6 sm:p-8 shadow-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-subtle">
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase text-cobalt">
+          <span className="font-mono text-[11px] font-bold uppercase text-cyan">
             Optional Enquiry • No Login Needed
           </span>
-          <h3 className="font-display font-extrabold text-xl sm:text-2xl text-obsidian mt-1">
+          <h3 className="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
             Need Customization or Academic Support?
           </h3>
         </div>
@@ -87,20 +87,20 @@ export default function KitEnquiryForm({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage-soft hover:bg-emerald-100 text-sage border border-emerald-200 text-xs font-bold transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-success/10 hover:bg-success/20 text-success border border-success/30 text-xs font-semibold transition-colors shrink-0"
         >
           <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
           <span>WhatsApp SparkNexz</span>
         </a>
       </div>
 
-      <p className="text-xs sm:text-sm text-stone-600 mt-4">
-        Downloading <span className="font-mono font-semibold text-obsidian">{kitId}</span> is completely free and open. Only fill out this optional form if you want SparkNexz to follow up with you about custom project modifications, IEEE documentation, or premium kits.
+      <p className="text-xs sm:text-sm text-muted mt-4 leading-relaxed">
+        Downloading <span className="font-mono font-semibold text-ink">{kitId}</span> is completely free and open. Only fill out this optional form if you want SparkNexz to follow up with you about custom project modifications, IEEE documentation, or premium kits.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4" noValidate>
         <div>
-          <label htmlFor="enquiry-name" className="block text-xs font-bold text-obsidian mb-1.5">
+          <label htmlFor="enquiry-name" className="block text-xs font-medium text-ink mb-1.5">
             Your Name
           </label>
           <input
@@ -110,12 +110,12 @@ export default function KitEnquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Karthik / Final Year CSE"
-            className="w-full px-4 py-3 rounded-xl bg-alabaster border border-hairline text-xs font-medium text-obsidian focus:outline-none focus:border-cobalt focus:bg-white"
+            className="w-full px-4 py-3 rounded-xl bg-void border border-subtle text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyan"
           />
         </div>
 
         <div>
-          <label htmlFor="enquiry-email" className="block text-xs font-bold text-obsidian mb-1.5">
+          <label htmlFor="enquiry-email" className="block text-xs font-medium text-ink mb-1.5">
             Email Address
           </label>
           <input
@@ -125,12 +125,12 @@ export default function KitEnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-4 py-3 rounded-xl bg-alabaster border border-hairline text-xs font-medium text-obsidian focus:outline-none focus:border-cobalt focus:bg-white"
+            className="w-full px-4 py-3 rounded-xl bg-void border border-subtle text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyan"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="enquiry-message" className="block text-xs font-bold text-obsidian mb-1.5">
+          <label htmlFor="enquiry-message" className="block text-xs font-medium text-ink mb-1.5">
             Project Notes or Questions (Optional)
           </label>
           <textarea
@@ -139,7 +139,7 @@ export default function KitEnquiryForm({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Tell us if you need custom features, college report formatting, or AnyDesk setup help."
-            className="w-full px-4 py-3 rounded-xl bg-alabaster border border-hairline text-xs font-medium text-obsidian focus:outline-none focus:border-cobalt focus:bg-white resize-y"
+            className="w-full px-4 py-3 rounded-xl bg-void border border-subtle text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyan resize-y"
           />
         </div>
 
@@ -149,9 +149,9 @@ export default function KitEnquiryForm({
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-stone-300 text-cobalt focus:ring-cobalt"
+              className="mt-0.5 h-4 w-4 rounded border-subtle bg-void text-cyan focus:ring-cyan"
             />
-            <span className="text-xs text-stone-600 leading-relaxed">
+            <span className="text-xs text-muted leading-relaxed">
               I explicitly consent to SparkNexz contacting me at the email provided regarding this project kit enquiry. (Unchecked by default; you can still download the free kit without submitting.)
             </span>
           </label>
@@ -161,7 +161,7 @@ export default function KitEnquiryForm({
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-obsidian hover:bg-cobalt disabled:opacity-70 text-white text-xs sm:text-sm font-bold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan hover:bg-white disabled:opacity-70 text-void text-xs sm:text-sm font-semibold transition-colors"
           >
             <Send className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{status === 'submitting' ? 'Sending...' : 'Send Optional Enquiry'}</span>
@@ -169,13 +169,13 @@ export default function KitEnquiryForm({
 
           <div aria-live="polite" className="text-xs font-medium">
             {status === 'submitted' && (
-              <span className="inline-flex items-center gap-1.5 text-sage font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-success font-semibold">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 {feedback}
               </span>
             )}
             {status === 'error' && (
-              <span className="inline-flex items-center gap-1.5 text-red-600 font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-rose-400 font-semibold">
                 <AlertCircle className="w-4 h-4" aria-hidden="true" />
                 {feedback}
               </span>
