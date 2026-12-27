@@ -36,8 +36,8 @@ export const portfolioItems: PortfolioItem[] = [
       'Gamified progress & challenge flow',
       'Responsive student learning interface',
     ],
-    liveUrl: process.env.NEXT_PUBLIC_SKILLQUEST_URL || 'https://sparknexz-skillquest.vercel.app/',
-    domainLabel: 'sparknexz-skillquest.vercel.app',
+    liveUrl: process.env.NEXT_PUBLIC_SKILLQUEST_URL || 'https://learn.sparknexz.in',
+    domainLabel: 'learn.sparknexz.in',
     featuredOnHome: true,
   },
   {

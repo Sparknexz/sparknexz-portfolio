@@ -1,5 +1,5 @@
 export const SKILLQUEST_URL =
-  process.env.NEXT_PUBLIC_SKILLQUEST_URL || 'https://sparknexz-skillquest.vercel.app/';
+  process.env.NEXT_PUBLIC_SKILLQUEST_URL || 'https://learn.sparknexz.in';
 
 export type CourseStatus = 'Available on SkillQuest' | 'Coming Soon';
 
