@@ -42,3 +42,5 @@ powershell.cmd
 
 # runtime enquiry submissions
 /storage/enquiries/
+
+.vercel

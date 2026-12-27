@@ -13,7 +13,13 @@ const enquiryCategories = [
   'Other Enquiries',
 ];
 
-export default function ContactPageClient() {
+interface ContactPageClientProps {
+  emailRelayConfigured?: boolean;
+}
+
+export default function ContactPageClient({
+  emailRelayConfigured = false,
+}: ContactPageClientProps) {
   const searchParams = useSearchParams();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -176,19 +182,23 @@ export default function ContactPageClient() {
             </div>
           </div>
 
-          <div>
-            <label htmlFor="contactEmail" className="block text-xs font-medium text-ink mb-2">
-              Email Address (required for Email Enquiry)
-            </label>
-            <input
-              type="email"
-              id="contactEmail"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full px-4 py-3 rounded-xl bg-void border border-subtle text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyan"
-            />
-          </div>
+          {emailRelayConfigured && (
+            <>
+              <div>
+                <label htmlFor="contactEmail" className="block text-xs font-medium text-ink mb-2">
+                  Email Address (required for Email Enquiry)
+                </label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 rounded-xl bg-void border border-subtle text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-cyan"
+                />
+              </div>
+            </>
+          )}
 
           <div>
             <label htmlFor="contactMessage" className="block text-xs font-medium text-ink mb-2">
@@ -205,17 +215,19 @@ export default function ContactPageClient() {
             />
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 rounded border-subtle bg-void text-cyan focus:ring-cyan"
-            />
-            <span>
-              I agree to let SparkNexz store my enquiry details to respond to this request (for email submissions).
-            </span>
-          </label>
+          {emailRelayConfigured && (
+            <label className="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-0.5 rounded border-subtle bg-void text-cyan focus:ring-cyan"
+              />
+              <span>
+                I agree to let SparkNexz store my enquiry details to respond to this request (for email submissions).
+              </span>
+            </label>
+          )}
 
           {errorMsg && (
             <div
@@ -278,15 +290,29 @@ export default function ContactPageClient() {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={handleEmailSubmit}
-              className="w-full py-3.5 px-5 rounded-xl bg-void border border-subtle hover:border-cyan/50 text-ink hover:text-cyan text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>{submitting ? 'Submitting...' : 'Submit Email Enquiry'}</span>
-            </button>
+            {emailRelayConfigured ? (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleEmailSubmit}
+                className="w-full py-3.5 px-5 rounded-xl bg-void border border-subtle hover:border-cyan/50 text-ink hover:text-cyan text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>{submitting ? 'Submitting...' : 'Submit Email Enquiry'}</span>
+              </button>
+            ) : (
+              <a
+                href={`mailto:sparknexz@gmail.com?subject=${encodeURIComponent(
+                  `SparkNexz Enquiry: ${category}`
+                )}&body=${encodeURIComponent(
+                  `Name / Organization: ${name.trim()}\nCategory: ${category}\n\n${message.trim()}`
+                )}`}
+                className="w-full py-3.5 px-5 rounded-xl bg-void border border-subtle hover:border-cyan/50 text-ink hover:text-cyan text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>Email sparknexz@gmail.com</span>
+              </a>
+            )}
           </div>
         </form>
       </div>

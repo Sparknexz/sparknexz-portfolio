@@ -4,6 +4,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ContactPageClient from '@/components/ContactPageClient';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Contact SparkNexz | Start a Project or Student Kit Enquiry',
   description:
@@ -52,7 +54,9 @@ export default function ContactPage() {
           </div>
 
           <Suspense fallback={<div className="h-64 rounded-2xl bg-navy/60 border border-subtle" />}>
-            <ContactPageClient />
+            <ContactPageClient
+              emailRelayConfigured={Boolean(process.env.ENQUIRY_WEBHOOK_URL?.trim())}
+            />
           </Suspense>
         </div>
       </main>
