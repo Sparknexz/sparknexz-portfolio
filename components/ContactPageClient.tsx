@@ -20,9 +20,11 @@ export default function ContactPageClient() {
   const [category, setCategory] = useState(enquiryCategories[0]);
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
+  const [companyWebsite, setCompanyWebsite] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fallbackRequired, setFallbackRequired] = useState(false);
   const [successInfo, setSuccessInfo] = useState<{
     enquiryId: string;
     message: string;
@@ -71,6 +73,7 @@ export default function ContactPageClient() {
 
   const handleEmailSubmit = async () => {
     setErrorMsg(null);
+    setFallbackRequired(false);
     setSuccessInfo(null);
     const err = validateFields(true);
     if (err) {
@@ -89,10 +92,12 @@ export default function ContactPageClient() {
           kitId: category,
           message: `[${category}] ${message.trim()}`,
           consent,
+          companyWebsite,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
+        setFallbackRequired(Boolean(data?.fallbackRequired));
         setErrorMsg(data?.error || 'Unable to submit enquiry. Please try WhatsApp or email directly.');
       } else {
         setSuccessInfo({
@@ -102,6 +107,7 @@ export default function ContactPageClient() {
         setMessage('');
       }
     } catch {
+      setFallbackRequired(true);
       setErrorMsg('Network error while submitting. Please contact sparknexz@gmail.com or WhatsApp.');
     } finally {
       setSubmitting(false);
@@ -127,6 +133,18 @@ export default function ContactPageClient() {
         </div>
 
         <form onSubmit={handleWhatsAppSubmit} className="mt-6 space-y-5" noValidate>
+          {/* Honeypot field for spam protection */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="contactCompanyWebsite">Company Website</label>
+            <input
+              id="contactCompanyWebsite"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={companyWebsite}
+              onChange={(e) => setCompanyWebsite(e.target.value)}
+            />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="contactName" className="block text-xs font-medium text-ink mb-2">
@@ -206,10 +224,36 @@ export default function ContactPageClient() {
           {errorMsg && (
             <div
               role="alert"
-              className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-red-300"
+              className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 space-y-2 text-xs sm:text-sm text-red-300"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMsg}</span>
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{errorMsg}</span>
+              </div>
+              {fallbackRequired && (
+                <div className="flex flex-wrap gap-2 pl-6 pt-1">
+                  <a
+                    href={`https://wa.me/919344110269?text=${encodeURIComponent(
+                      `Hi SparkNexz!\nCategory: ${category}\nName: ${name.trim()}\nDetails: ${message.trim()}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan text-void text-xs font-semibold"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Continue on WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:sparknexz@gmail.com?subject=${encodeURIComponent(
+                      `SparkNexz Enquiry: ${category}`
+                    )}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-void border border-subtle text-ink text-xs font-medium"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Email sparknexz@gmail.com</span>
+                  </a>
+                </div>
+              )}
             </div>
           )}
 

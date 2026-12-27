@@ -17,6 +17,7 @@ export default function KitEnquiryForm({
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
+  const [companyWebsite, setCompanyWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
@@ -35,7 +36,7 @@ export default function KitEnquiryForm({
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, kitId, consent }),
+        body: JSON.stringify({ name, email, message, kitId, consent, companyWebsite }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -99,6 +100,17 @@ export default function KitEnquiryForm({
       </p>
 
       <form onSubmit={handleSubmit} className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4" noValidate>
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="kit-company-website">Company Website</label>
+          <input
+            id="kit-company-website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={companyWebsite}
+            onChange={(e) => setCompanyWebsite(e.target.value)}
+          />
+        </div>
         <div>
           <label htmlFor="enquiry-name" className="block text-xs font-medium text-ink mb-1.5">
             Your Name
