@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 
 const ParticleField = dynamic(
@@ -8,19 +8,32 @@ const ParticleField = dynamic(
   { ssr: false }
 );
 
+function subscribeDesktopMotion(callback: () => void) {
+  window.addEventListener('resize', callback);
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', callback);
+  return () => {
+    window.removeEventListener('resize', callback);
+    mq.removeEventListener('change', callback);
+  };
+}
+
+function getDesktopMotionSnapshot() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return !prefersReduced && window.innerWidth >= 768;
+}
+
 /**
  * Shared global ambient background.
  * Renders lightweight CSS radial depth everywhere and mounts the canvas
  * particle field only on desktop devices with motion enabled.
  */
 export default function AmbientBackground() {
-  const [showParticles, setShowParticles] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktop = window.innerWidth >= 768;
-    setShowParticles(!prefersReduced && isDesktop);
-  }, []);
+  const showParticles = useSyncExternalStore(
+    subscribeDesktopMotion,
+    getDesktopMotionSnapshot,
+    () => false
+  );
 
   return (
     <div

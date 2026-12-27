@@ -21,9 +21,12 @@ export default function PageTransition({ children }: { children: React.ReactNode
     }
     if (shouldReduceMotion) return;
 
-    setSweeping(true);
+    const raf = window.requestAnimationFrame(() => setSweeping(true));
     const timer = window.setTimeout(() => setSweeping(false), 380);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [pathname, shouldReduceMotion]);
 
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 interface ContactSectionProps {
   prefilledCategory: string;
@@ -8,14 +8,10 @@ interface ContactSectionProps {
 
 export default function ContactSection({ prefilledCategory }: ContactSectionProps) {
   const [name, setName] = useState('');
-  const [category, setCategory] = useState('Starter Business Website (₹15,000+)');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const category = selectedCategory ?? (prefilledCategory || 'Starter Business Website (₹15,000+)');
+  const setCategory = setSelectedCategory;
   const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    if (prefilledCategory) {
-      setCategory(prefilledCategory);
-    }
-  }, [prefilledCategory]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -22,13 +22,16 @@ export default function OpeningSequence() {
       if (alreadySeen) return;
 
       sessionStorage.setItem(SESSION_KEY, '1');
-      setVisible(true);
+      const raf = window.requestAnimationFrame(() => setVisible(true));
 
       const timer = window.setTimeout(() => {
         setVisible(false);
       }, 980);
 
-      return () => window.clearTimeout(timer);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        window.clearTimeout(timer);
+      };
     } catch {
       // Ignore storage access errors in private browsing
     }

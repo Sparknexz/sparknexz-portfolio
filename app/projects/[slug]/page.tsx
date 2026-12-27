@@ -18,15 +18,16 @@ import DownloadKitButton from '@/components/DownloadKitButton';
 import { getProjectStoreItemBySlug, projectStoreItems } from '@/data/projectStore';
 
 interface ProjectDetailProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return projectStoreItems.map((item) => ({ slug: item.slug }));
 }
 
-export function generateMetadata({ params }: ProjectDetailProps): Metadata {
-  const item = getProjectStoreItemBySlug(params.slug);
+export async function generateMetadata({ params }: ProjectDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getProjectStoreItemBySlug(slug);
   if (!item) return { title: 'Project Not Found | SparkNexz' };
 
   return {
@@ -36,8 +37,9 @@ export function generateMetadata({ params }: ProjectDetailProps): Metadata {
   };
 }
 
-export default function ProjectDetailPage({ params }: ProjectDetailProps) {
-  const project = getProjectStoreItemBySlug(params.slug);
+export default async function ProjectDetailPage({ params }: ProjectDetailProps) {
+  const { slug } = await params;
+  const project = getProjectStoreItemBySlug(slug);
   if (!project) notFound();
 
   const isFree = project.availability === 'Free';

@@ -13,16 +13,21 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    outputFileTracingIncludes: {
-      '/api/kits/[id]/download': ['./storage/kits/**/*'],
-    },
+  outputFileTracingIncludes: {
+    '/api/kits/[id]/download': ['./storage/kits/**/*'],
   },
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/downloads/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Content-Disposition', value: 'attachment' },
+        ],
       },
     ];
   },

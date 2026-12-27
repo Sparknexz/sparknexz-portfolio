@@ -44,9 +44,17 @@ export default function VideoScrubSlot({
   const hasVideo = Boolean(webmSrc || mp4Src);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 768;
-    setReducedOrMobile(prefersReduced || isMobile);
+    const update = () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+      setReducedOrMobile(prefersReduced || isMobile);
+    };
+    const raf = window.requestAnimationFrame(update);
+    window.addEventListener('resize', update);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   // Scroll-scrubbed HTML5 video playback

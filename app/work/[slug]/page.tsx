@@ -8,15 +8,16 @@ import Footer from '@/components/Footer';
 import { getClientProjectBySlug, verifiedClientProjects } from '@/data/work';
 
 interface WorkDetailProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return verifiedClientProjects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: WorkDetailProps): Metadata {
-  const project = getClientProjectBySlug(params.slug);
+export async function generateMetadata({ params }: WorkDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getClientProjectBySlug(slug);
   if (!project) return { title: 'Project Not Found | SparkNexz' };
 
   return {
@@ -26,8 +27,9 @@ export function generateMetadata({ params }: WorkDetailProps): Metadata {
   };
 }
 
-export default function WorkDetailPage({ params }: WorkDetailProps) {
-  const project = getClientProjectBySlug(params.slug);
+export default async function WorkDetailPage({ params }: WorkDetailProps) {
+  const { slug } = await params;
+  const project = getClientProjectBySlug(slug);
   if (!project) notFound();
 
   return (

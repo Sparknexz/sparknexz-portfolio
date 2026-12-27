@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -53,6 +53,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 /**
  * Magnetic CTA wrapper active only on fine-pointer devices with motion enabled.
  */
+function subscribeFinePointer(cb: () => void) {
+  const mq = window.matchMedia('(pointer: fine)');
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
 export function MagneticButton({
   children,
   className = '',
@@ -64,18 +70,16 @@ export function MagneticButton({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const [isFinePointer, setIsFinePointer] = useState(false);
+  const isFinePointer = useSyncExternalStore(
+    subscribeFinePointer,
+    () => window.matchMedia('(pointer: fine)').matches,
+    () => false
+  );
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 260, damping: 20, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 });
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setIsFinePointer(window.matchMedia('(pointer: fine)').matches);
-    }
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || !isFinePointer || !ref.current) return;

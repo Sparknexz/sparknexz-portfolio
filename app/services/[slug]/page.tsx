@@ -9,15 +9,16 @@ import { getServiceBySlug, studioServices } from '@/data/services';
 import { getClientProjectBySlug } from '@/data/work';
 
 interface ServiceDetailProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return studioServices.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: ServiceDetailProps): Metadata {
-  const svc = getServiceBySlug(params.slug);
+export async function generateMetadata({ params }: ServiceDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const svc = getServiceBySlug(slug);
   if (!svc) return { title: 'Service Not Found | SparkNexz' };
 
   return {
@@ -27,8 +28,9 @@ export function generateMetadata({ params }: ServiceDetailProps): Metadata {
   };
 }
 
-export default function ServiceDetailPage({ params }: ServiceDetailProps) {
-  const svc = getServiceBySlug(params.slug);
+export default async function ServiceDetailPage({ params }: ServiceDetailProps) {
+  const { slug } = await params;
+  const svc = getServiceBySlug(slug);
   if (!svc) notFound();
 
   const relatedClient = svc.relatedClientSlug

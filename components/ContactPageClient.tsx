@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight, CheckCircle2, AlertCircle, MessageSquare, Mail } from 'lucide-react';
 
@@ -17,7 +17,10 @@ export default function ContactPageClient() {
   const searchParams = useSearchParams();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [category, setCategory] = useState(enquiryCategories[0]);
+  const [category, setCategory] = useState(() => {
+    const track = searchParams.get('track');
+    return track && enquiryCategories.includes(track) ? track : enquiryCategories[0];
+  });
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
   const [companyWebsite, setCompanyWebsite] = useState('');
@@ -29,13 +32,6 @@ export default function ContactPageClient() {
     enquiryId: string;
     message: string;
   } | null>(null);
-
-  useEffect(() => {
-    const track = searchParams.get('track');
-    if (track && enquiryCategories.includes(track)) {
-      setCategory(track);
-    }
-  }, [searchParams]);
 
   const validateFields = (requireEmailAndConsent: boolean): string | null => {
     if (name.trim().length < 2) {

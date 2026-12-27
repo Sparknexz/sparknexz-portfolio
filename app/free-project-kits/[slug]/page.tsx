@@ -10,15 +10,16 @@ import KitEnquiryForm from '@/components/KitEnquiryForm';
 import { getKitBySlug, projectKitsCatalog } from '@/data/projectKits';
 
 interface KitDetailPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return projectKitsCatalog.map((kit) => ({ slug: kit.slug }));
 }
 
-export function generateMetadata({ params }: KitDetailPageProps): Metadata {
-  const kit = getKitBySlug(params.slug);
+export async function generateMetadata({ params }: KitDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const kit = getKitBySlug(slug);
   if (!kit) {
     return { title: 'Project Kit Not Found | SparkNexz' };
   }
@@ -47,8 +48,9 @@ export function generateMetadata({ params }: KitDetailPageProps): Metadata {
   };
 }
 
-export default function KitDetailPage({ params }: KitDetailPageProps) {
-  const kit = getKitBySlug(params.slug);
+export default async function KitDetailPage({ params }: KitDetailPageProps) {
+  const { slug } = await params;
+  const kit = getKitBySlug(slug);
   if (!kit) {
     notFound();
   }

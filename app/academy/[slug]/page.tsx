@@ -7,15 +7,16 @@ import Footer from '@/components/Footer';
 import { getProjectBySlug, getProjectSlug, projectsData } from '@/data/projects';
 
 interface AcademyDetailProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return projectsData.map((kit) => ({ slug: getProjectSlug(kit) }));
 }
 
-export function generateMetadata({ params }: AcademyDetailProps): Metadata {
-  const kit = getProjectBySlug(params.slug);
+export async function generateMetadata({ params }: AcademyDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const kit = getProjectBySlug(slug);
   if (!kit) return { title: 'Project Kit Not Found | SparkNexz Academy' };
 
   return {
@@ -25,8 +26,9 @@ export function generateMetadata({ params }: AcademyDetailProps): Metadata {
   };
 }
 
-export default function AcademyDetailPage({ params }: AcademyDetailProps) {
-  const kit = getProjectBySlug(params.slug);
+export default async function AcademyDetailPage({ params }: AcademyDetailProps) {
+  const { slug } = await params;
+  const kit = getProjectBySlug(slug);
   if (!kit) notFound();
 
   const stdMsg = encodeURIComponent(

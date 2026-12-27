@@ -43,7 +43,14 @@ export default function VideoSlot({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const raf = window.requestAnimationFrame(() => setReducedMotion(mq.matches));
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      mq.removeEventListener('change', onChange);
+    };
   }, []);
 
   useEffect(() => {
