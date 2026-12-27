@@ -77,12 +77,7 @@ export default function HomeExperience() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
               {/* Left Editorial Typography */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-6 space-y-7"
-              >
+              <div className="lg:col-span-6 space-y-7">
                 <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface/80 border border-subtle font-mono text-[11px] uppercase tracking-wider text-cyan">
                   <span className="w-1.5 h-1.5 rounded-full bg-cyan" />
                   <span>Technology &amp; Education Studio</span>
@@ -123,17 +118,12 @@ export default function HomeExperience() {
                   <span className="hidden sm:inline text-white/20">•</span>
                   <span>Erode, Tamil Nadu</span>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Right Interactive Technology Ecosystem */}
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-6"
-              >
+              <div className="lg:col-span-6">
                 <SparkEcosystemVisual />
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

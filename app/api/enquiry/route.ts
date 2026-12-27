@@ -5,20 +5,73 @@ import crypto from 'crypto';
 
 export const runtime = 'nodejs';
 
+// Lightweight per-instance sliding-window rate limiter (5 requests per 60s per IP)
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 5;
+const ipRequests = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (ipRequests.get(ip) || []).filter(
+    (t) => now - t < RATE_LIMIT_WINDOW_MS
+  );
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    ipRequests.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  ipRequests.set(ip, timestamps);
+  if (ipRequests.size > 1000) {
+    const firstKey = ipRequests.keys().next().value;
+    if (firstKey) ipRequests.delete(firstKey);
+  }
+  return false;
+}
+
 export async function POST(request: NextRequest) {
+  const ip =
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') ||
+    'unknown';
+
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please wait a minute before trying again.' },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await request.json();
     const name = typeof body?.name === 'string' ? body.name.trim() : '';
     const email = typeof body?.email === 'string' ? body.email.trim() : '';
     const message = typeof body?.message === 'string' ? body.message.trim() : '';
-    const kitId = typeof body?.kitId === 'string' ? body.kitId.trim() : 'KIT-07';
+    const kitId = typeof body?.kitId === 'string' ? body.kitId.trim() : 'GENERAL';
     const consent = body?.consent === true;
 
-    if (!name || name.length < 2) {
-      return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });
+    if (!name || name.length < 2 || name.length > 120) {
+      return NextResponse.json(
+        { error: 'Please enter a valid name (2–120 characters).' },
+        { status: 400 }
+      );
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    if (!email || email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+    if (message.length > 2000) {
+      return NextResponse.json(
+        { error: 'Message must be 2,000 characters or fewer.' },
+        { status: 400 }
+      );
+    }
+    if (kitId.length > 80) {
+      return NextResponse.json(
+        { error: 'Invalid enquiry category.' },
+        { status: 400 }
+      );
     }
     if (!consent) {
       return NextResponse.json(
@@ -45,7 +98,7 @@ export async function POST(request: NextRequest) {
     await fs.mkdir(enquiriesDir, { recursive: true });
     await fs.appendFile(enquiriesFile, JSON.stringify(record) + '\n', 'utf8');
 
-    // 2. Optionally deliver to external webhook (e.g. Formspree, CRM, Slack/Discord, email relay)
+    // 2. Optionally deliver to external webhook (HTTPS only)
     let webhookDelivered = false;
     const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
     if (webhookUrl) {

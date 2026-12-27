@@ -51,6 +51,8 @@ export default function ProjectStoreClient() {
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'All'}
             onClick={() => setSelectedCategory('All')}
             className={`px-3.5 py-2 rounded-lg font-mono text-xs transition-colors ${
               selectedCategory === 'All'
@@ -67,6 +69,8 @@ export default function ProjectStoreClient() {
               <button
                 key={cat}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 rounded-lg font-mono text-xs transition-colors ${
                   isActive
@@ -136,7 +140,7 @@ export default function ProjectStoreClient() {
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border font-mono text-[11px] ${
                           isFree
                             ? 'bg-success/10 text-success border-success/30'
-                            : 'bg-violet/10 text-violet border-violet/30'
+                            : 'bg-violet/15 text-[#C4B5FD] border-violet/35'
                         }`}
                       >
                         {isFree && <ShieldCheck className="w-3 h-3" aria-hidden="true" />}

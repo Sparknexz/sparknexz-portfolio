@@ -20,7 +20,7 @@ function getBadgeStyle(classification: ProjectClassification): string {
     case 'Internal Product':
       return 'bg-cyan/10 text-cyan border-cyan/30';
     case 'Institutional System':
-      return 'bg-violet/10 text-violet border-violet/30';
+      return 'bg-violet/15 text-[#C4B5FD] border-violet/35';
     case 'Demonstration Concept':
     default:
       return 'bg-void text-muted border-strong';
@@ -49,6 +49,8 @@ export default function PortfolioClient() {
             <button
               key={filter}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveFilter(filter)}
               className={`px-3.5 py-2 rounded-full font-mono text-xs transition-colors ${
                 isActive

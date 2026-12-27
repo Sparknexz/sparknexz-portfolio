@@ -1,35 +1,41 @@
 'use client';
 
-import React from 'react';
-import ParticleField from '@/components/background/ParticleField';
-import ScrollBackgroundController from '@/components/background/ScrollBackgroundController';
+import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const ParticleField = dynamic(
+  () => import('@/components/background/ParticleField'),
+  { ssr: false }
+);
 
 /**
- * Shared global ambient background ("Connected Digital Universe").
- * Fixed, non-blocking backdrop that shifts lighting depth as the user scrolls.
+ * Shared global ambient background.
+ * Renders lightweight CSS radial depth everywhere and mounts the canvas
+ * particle field only on desktop devices with motion enabled.
  */
 export default function AmbientBackground() {
+  const [showParticles, setShowParticles] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.innerWidth >= 768;
+    setShowParticles(!prefersReduced && isDesktop);
+  }, []);
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-void"
     >
-      <ScrollBackgroundController />
-
-      {/* Scroll-interpolated volumetric lighting layer */}
       <div
-        className="absolute inset-0 transition-opacity duration-500"
+        className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle 680px at 50% var(--bg-glow-y, 28%), rgba(0, 229, 255, var(--bg-cyan-alpha, 0.07)), rgba(0, 153, 255, 0.03) 45%, transparent 75%)',
+            'radial-gradient(circle 680px at 50% 24%, rgba(0, 217, 255, 0.06), rgba(139, 92, 246, 0.03) 45%, transparent 75%)',
         }}
       />
-
-      {/* Deep midnight navy horizon wash */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,7,18,0.4)_0%,rgba(8,21,37,0.35)_50%,rgba(3,7,18,0.85)_100%)]" />
-
-      {/* Shared ambient particle canvas */}
-      <ParticleField density={34} />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,15,30,0.4)_0%,rgba(8,15,30,0.75)_60%,rgba(8,15,30,0.95)_100%)]" />
+      {showParticles && <ParticleField density={26} />}
     </div>
   );
 }
