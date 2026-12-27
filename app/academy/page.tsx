@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AcademyRoadmapClient from '@/components/AcademyRoadmapClient';
 import { academyCourses, academyPillars, SKILLQUEST_URL } from '@/data/academy';
 
 export const metadata: Metadata = {
@@ -108,6 +109,9 @@ export default function AcademyPage() {
               </div>
             </div>
           </section>
+
+          {/* Interactive Learning Roadmap */}
+          <AcademyRoadmapClient />
 
           {/* Learning Pillars */}
           <section className="space-y-8">
