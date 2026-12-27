@@ -6,12 +6,6 @@ interface BrandLogoProps {
   className?: string;
 }
 
-/**
- * SparkNexz 2.0 Brand Mark
- * Temporary code-authored SVG preserving the defining SparkNexz elements:
- * electric cyan lightning bolt, white code brackets, orbital ring, dark navy ground,
- * and white "Spark" + cyan "Nexz" wordmark.
- */
 export function BrandEmblem({
   size = 'md',
   className = '',
@@ -30,28 +24,26 @@ export function BrandEmblem({
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="16" fill="#081525" />
+      <rect width="64" height="64" rx="16" fill="#080F1E" />
       <rect
         x="1"
         y="1"
         width="62"
         height="62"
         rx="15"
-        stroke="rgba(0, 229, 255, 0.28)"
+        stroke="rgba(0, 217, 255, 0.28)"
         strokeWidth="1.5"
       />
-      {/* Orbital Ring */}
       <ellipse
         cx="32"
         cy="32"
         rx="23"
         ry="11.5"
         transform="rotate(-24 32 32)"
-        stroke="#0099FF"
-        strokeOpacity="0.78"
+        stroke="#8B5CF6"
+        strokeOpacity="0.72"
         strokeWidth="2"
       />
-      {/* White Code Brackets */}
       <path
         d="M19 23L10 32L19 41"
         stroke="#F8FAFC"
@@ -66,10 +58,9 @@ export function BrandEmblem({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Electric Cyan Lightning Bolt */}
       <path
         d="M35 12L22 34H31.5L28 52L43 29H33L35 12Z"
-        fill="#00E5FF"
+        fill="#00D9FF"
       />
     </svg>
   );

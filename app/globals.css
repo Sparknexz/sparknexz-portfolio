@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #030712;
-  --bg-secondary: #081525;
-  --bg-surface: #101F30;
-  --accent-cyan: #00E5FF;
-  --accent-electric: #0099FF;
+  --bg-primary: #080F1E;
+  --bg-secondary: #0D1629;
+  --bg-surface: #101B2D;
+  --accent-cyan: #00D9FF;
+  --accent-violet: #8B5CF6;
   --text-primary: #F8FAFC;
   --text-muted: #94A3B8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(248, 250, 252, 0.08);
   --status-success: #10B981;
 }
 
@@ -40,18 +40,18 @@ body {
 
 /* Custom Dark Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #080F1E;
 }
 ::-webkit-scrollbar-thumb {
   background: #1E293B;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00E5FF;
+  background: #00D9FF;
 }
 
 /* Reduced Motion Accessibility */

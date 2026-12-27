@@ -12,7 +12,7 @@ export default function Footer() {
               <BrandLogo size="md" />
             </Link>
             <p className="text-sm text-muted leading-relaxed max-w-sm">
-              Independent digital technology studio in Erode, Tamil Nadu. Engineering high-performance websites, custom software, and academic project kits.
+              Learn. Build. Deploy. Bridging technical education and real-world software engineering for students, startups, and institutions.
             </p>
             <div className="pt-1 font-mono text-[11px] text-muted space-y-1">
               <p className="text-ink/90">MSME Registered • UDYAM-TN-07-0162855</p>
@@ -22,27 +22,27 @@ export default function Footer() {
 
           <div className="lg:col-span-2 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-muted">
-              Services
+              Divisions
             </h3>
             <ul className="space-y-2.5 text-sm text-ink/85">
               <li>
-                <Link href="/services/business-websites" className="hover:text-cyan transition-colors">
-                  Business Websites
+                <Link href="/academy" className="hover:text-cyan transition-colors">
+                  SparkNexz Academy
                 </Link>
               </li>
               <li>
-                <Link href="/services/custom-web-applications" className="hover:text-cyan transition-colors">
-                  Custom Web Apps
+                <Link href="/academy/courses" className="hover:text-cyan transition-colors">
+                  Course Catalogue
                 </Link>
               </li>
               <li>
-                <Link href="/services/booking-management-systems" className="hover:text-cyan transition-colors">
-                  Booking Systems
+                <Link href="/services" className="hover:text-cyan transition-colors">
+                  Software Studio
                 </Link>
               </li>
               <li>
-                <Link href="/services/startup-mvp-development" className="hover:text-cyan transition-colors">
-                  Startup MVPs
+                <Link href="/projects" className="hover:text-cyan transition-colors">
+                  Project Store
                 </Link>
               </li>
             </ul>
@@ -50,58 +50,53 @@ export default function Footer() {
 
           <div className="lg:col-span-2 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-muted">
-              Studio
+              Company
             </h3>
             <ul className="space-y-2.5 text-sm text-ink/85">
-              <li>
-                <Link href="/work" className="hover:text-cyan transition-colors">
-                  Selected Work
-                </Link>
-              </li>
-              <li>
-                <Link href="/work/yuvas-petcare" className="hover:text-cyan transition-colors">
-                  Yuva&apos;s Petcare
-                </Link>
-              </li>
-              <li>
-                <Link href="/work/yuva-naturals" className="hover:text-cyan transition-colors">
-                  Yuva Naturals
-                </Link>
-              </li>
               <li>
                 <Link href="/about" className="hover:text-cyan transition-colors">
                   About SparkNexz
                 </Link>
               </li>
+              <li>
+                <Link href="/portfolio" className="hover:text-cyan transition-colors">
+                  Portfolio
+                </Link>
+              </li>
+              <li>
+                <Link href="/certifications" className="hover:text-cyan transition-colors">
+                  Certifications
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-cyan transition-colors">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-muted">
-              Academy
+              Legal
             </h3>
             <ul className="space-y-2.5 text-sm text-ink/85">
               <li>
-                <Link href="/academy" className="hover:text-cyan transition-colors">
-                  10 Final-Year Kits
+                <Link href="/privacy-policy" className="hover:text-cyan transition-colors">
+                  Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/free-project-kits" className="hover:text-cyan transition-colors">
-                  Free Project Kits
+                <Link href="/terms" className="hover:text-cyan transition-colors">
+                  Terms of Service
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/free-project-kits/decentralized-credential-verifier"
+                  href="/projects/decentralized-credential-verifier"
                   className="hover:text-cyan transition-colors"
                 >
-                  KIT-07 VeriCred
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:text-cyan transition-colors">
-                  Pricing Tracks
+                  VeriCred Free Kit
                 </Link>
               </li>
             </ul>
@@ -113,17 +108,15 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-ink/85">
               <li>
-                <Link href="/contact" className="hover:text-cyan transition-colors">
-                  Start a Project
-                </Link>
-              </li>
-              <li>
                 <a href="tel:+919344110269" className="hover:text-cyan transition-colors">
                   +91 93441 10269
                 </a>
               </li>
               <li>
-                <a href="mailto:sparknexz@gmail.com" className="hover:text-cyan transition-colors break-all">
+                <a
+                  href="mailto:sparknexz@gmail.com"
+                  className="hover:text-cyan transition-colors break-all"
+                >
                   sparknexz@gmail.com
                 </a>
               </li>
@@ -142,7 +135,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
-          <p>© 2026 SparkNexz. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SparkNexz. All rights reserved.</p>
           <p className="font-mono text-[11px]">
             0143, Suriyampalayam, RN Pudhur, Erode, Tamil Nadu – 638005
           </p>

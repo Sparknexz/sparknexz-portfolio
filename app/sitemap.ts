@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { studioServices } from '@/data/services';
 import { verifiedClientProjects } from '@/data/work';
-import { getProjectSlug, projectsData } from '@/data/projects';
+import { projectStoreItems } from '@/data/projectStore';
 import { projectKitsCatalog } from '@/data/projectKits';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.sparknexz.in';
@@ -11,12 +11,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     '',
-    '/services',
-    '/work',
-    '/academy',
-    '/pricing',
     '/about',
+    '/services',
+    '/academy',
+    '/academy/courses',
+    '/projects',
+    '/portfolio',
+    '/certifications',
     '/contact',
+    '/privacy-policy',
+    '/terms',
     '/free-project-kits',
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
@@ -32,15 +36,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const workRoutes: MetadataRoute.Sitemap = verifiedClientProjects.map((proj) => ({
-    url: `${SITE_URL}/work/${proj.slug}`,
+  const projectStoreRoutes: MetadataRoute.Sitemap = projectStoreItems.map((item) => ({
+    url: `${SITE_URL}/projects/${item.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
 
-  const academyRoutes: MetadataRoute.Sitemap = projectsData.map((kit) => ({
-    url: `${SITE_URL}/academy/${getProjectSlug(kit)}`,
+  const workRoutes: MetadataRoute.Sitemap = verifiedClientProjects.map((proj) => ({
+    url: `${SITE_URL}/work/${proj.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.7,
@@ -56,8 +60,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...serviceRoutes,
+    ...projectStoreRoutes,
     ...workRoutes,
-    ...academyRoutes,
     ...freeKitRoutes,
   ];
 }

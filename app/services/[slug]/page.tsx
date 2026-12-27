@@ -56,9 +56,7 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-cyan">
                 <span>SERVICE {svc.num}</span>
                 <span className="text-muted">•</span>
-                <span>{svc.deliveryWindow}</span>
-                <span className="text-muted">•</span>
-                <span>{svc.startingPrice}</span>
+                <span>{svc.shortTitle}</span>
               </div>
 
               <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.06]">
@@ -78,10 +76,10 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-navy border border-subtle hover:border-cyan/40 text-ink text-xs sm:text-sm font-medium transition-colors"
+                  href="/portfolio"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface border border-subtle hover:border-cyan/40 text-ink text-xs sm:text-sm font-medium transition-colors"
                 >
-                  <span>View Pricing</span>
+                  <span>View Portfolio</span>
                 </Link>
               </div>
             </div>

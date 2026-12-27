@@ -27,11 +27,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.sparknexz.in';
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.sparknexz.in'),
-  title: 'SparkNexz — Engineering What’s Next | Digital Technology Studio',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'SparkNexz — Learn. Build. Deploy. | Technology & Education Platform',
+    template: '%s | SparkNexz',
+  },
   description:
-    'Independent digital technology studio in Erode, Tamil Nadu. High-performance websites, custom web applications, booking systems, startup MVPs, and final-year engineering project kits.',
+    'SparkNexz bridges technical education and real-world software development through interactive learning, practical project kits, and custom software engineering.',
   alternates: {
     canonical: '/',
   },
@@ -40,21 +45,47 @@ export const metadata: Metadata = {
   },
   keywords: [
     'SparkNexz',
-    'digital technology studio',
-    'web engineering',
+    'Learn Build Deploy',
+    'SparkNexz Academy',
+    'SkillQuest',
+    'software development studio',
     'custom web applications',
-    'Next.js development studio',
-    'Erode web development',
+    'student project kits',
     'final year project kits',
-    'MCA CSE project kits',
+    'Erode technology company',
   ],
   openGraph: {
-    title: 'SparkNexz — Engineering What’s Next',
+    title: 'SparkNexz — Learn. Build. Deploy.',
     description:
-      'From high-performance websites to intelligent software, SparkNexz engineers digital experiences built around real business needs.',
+      'Bridging technical education and real-world software development through SparkNexz Academy, Software Studio, and Project Store.',
     type: 'website',
-    url: 'https://www.sparknexz.in',
+    url: SITE_URL,
+    siteName: 'SparkNexz',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SparkNexz — Learn. Build. Deploy.',
+    description:
+      'Interactive technical education, practical project kits, and professional software solutions.',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SparkNexz',
+  url: SITE_URL,
+  email: 'sparknexz@gmail.com',
+  telephone: '+91-93441-10269',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '0143, Suriyampalayam, RN Pudhur',
+    addressLocality: 'Erode',
+    addressRegion: 'Tamil Nadu',
+    postalCode: '638005',
+    addressCountry: 'IN',
+  },
+  sameAs: ['https://www.instagram.com/spark_nexz'],
 };
 
 export default function RootLayout({
@@ -67,6 +98,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-void text-ink antialiased selection:bg-cyan/25 selection:text-cyan overflow-x-hidden font-sans`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <MotionConfig reducedMotion="user">
           <SmoothScrollProvider>
             <AmbientBackground />

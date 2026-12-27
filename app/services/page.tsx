@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import CapabilityDemoVisual from '@/components/CapabilityDemoVisual';
 import { studioServices } from '@/data/services';
 
 export const metadata: Metadata = {
-  title: 'Services | SparkNexz — Digital Product & Web Engineering Studio',
+  title: 'Software Studio & Services — SparkNexz',
   description:
-    'Explore SparkNexz digital engineering services: Business Websites & E-commerce, Custom Web Applications, Booking & Management Systems, and Startup MVP Development.',
+    'Professional software development services from SparkNexz: business websites, e-commerce solutions, school & college management systems, custom web apps, CRM dashboards, AI apps, and support.',
   alternates: { canonical: '/services' },
 };
 
@@ -19,75 +18,135 @@ export default function ServicesPage() {
       <Navbar />
 
       <main className="min-h-screen pt-28 sm:pt-36 pb-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-16">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
-              STUDIO SERVICES
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {/* Header */}
+          <div className="max-w-3xl space-y-4">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-violet">
+              SPARKNEXZ SOFTWARE STUDIO
             </span>
-            <h1 className="font-display font-bold text-4xl sm:text-6xl text-ink tracking-tight mt-3 leading-[1.04]">
-              Engineering built around real business needs.
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight leading-[1.05]">
+              Reliable software engineered for real business operations.
             </h1>
-            <p className="text-base sm:text-lg text-muted mt-5 leading-relaxed">
-              From conversion-focused storefronts to multi-role web software and startup MVPs, every system is engineered with clean code, transparent milestones, and direct founder communication.
+            <p className="text-base sm:text-lg text-muted leading-relaxed">
+              We partner with small and medium businesses, startups, and educational institutions to build fast websites, management systems, and custom web applications.
             </p>
           </div>
 
-          <div className="space-y-16">
-            {studioServices.map((svc, idx) => (
-              <section
+          {/* 8 Services Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {studioServices.map((svc) => (
+              <article
                 key={svc.slug}
-                className="pt-12 border-t border-subtle grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+                className="rounded-2xl bg-surface border border-subtle hover:border-strong p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
               >
-                <div className={`lg:col-span-5 space-y-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <div className="flex items-center gap-3 font-mono text-xs text-cyan">
-                    <span>{svc.num}</span>
-                    <span className="w-6 h-[1px] bg-cyan/40" aria-hidden="true" />
-                    <span>{svc.deliveryWindow}</span>
-                    <span className="text-muted">•</span>
-                    <span>{svc.startingPrice}</span>
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs text-cyan">{svc.num}</span>
+                    <span className="font-mono text-[11px] text-muted uppercase tracking-wider">
+                      {svc.shortTitle}
+                    </span>
                   </div>
 
-                  <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink">
-                    {svc.title}
-                  </h2>
+                  <div>
+                    <h2 className="font-display font-bold text-2xl text-ink">
+                      {svc.title}
+                    </h2>
+                    <p className="text-sm text-muted mt-2 leading-relaxed">
+                      {svc.intro}
+                    </p>
+                  </div>
 
-                  <p className="text-sm sm:text-base text-muted leading-relaxed">
-                    {svc.intro}
-                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="rounded-xl bg-void border border-subtle p-4 space-y-1.5">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                        Customer Problem
+                      </p>
+                      <p className="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                        {svc.customerProblem}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-void border border-subtle p-4 space-y-1.5">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-cyan">
+                        Proposed Solution
+                      </p>
+                      <p className="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                        {svc.proposedSolution}
+                      </p>
+                    </div>
+                  </div>
 
-                  <ul className="space-y-2 text-xs sm:text-sm text-ink/90 pt-1">
-                    {svc.capabilities.map((cap) => (
-                      <li key={cap} className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0" />
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div>
+                      <h3 className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                        Business Benefits
+                      </h3>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-ink/85">
+                        {svc.businessBenefits.map((b) => (
+                          <li key={b} className="flex items-start gap-2">
+                            <CheckCircle2
+                              className="w-3.5 h-3.5 text-success shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <div className="pt-3 flex flex-wrap items-center gap-4">
-                    <Link
-                      href={`/services/${svc.slug}`}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-cyan hover:bg-white text-void text-xs font-semibold transition-colors"
-                    >
-                      <span>View Service Details</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      href={`/contact?track=${encodeURIComponent(svc.briefCategory)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-ink hover:text-cyan transition-colors"
-                    >
-                      <span>Request Quote</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
+                    <div>
+                      <h3 className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                        Typical Deliverables
+                      </h3>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-ink/85">
+                        {svc.deliverables.map((d) => (
+                          <li key={d} className="flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-violet mt-1.5 shrink-0" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
 
-                <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <CapabilityDemoVisual type={svc.demoType} />
+                <div className="pt-5 border-t border-subtle flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`/contact?track=${encodeURIComponent(svc.briefCategory)}`}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cyan hover:bg-white text-void text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    <span>Request Proposal</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/services/${svc.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors"
+                  >
+                    <span>Service Scope</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
-              </section>
+              </article>
             ))}
           </div>
+
+          {/* Bottom Studio CTA */}
+          <section className="rounded-2xl bg-surface border border-subtle p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink">
+                Have a custom requirement or institutional project?
+              </h2>
+              <p className="text-sm text-muted leading-relaxed">
+                Share your goals and scope with SparkNexz. We will respond with a clear technical approach and next steps.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-violet hover:bg-white hover:text-void text-white text-sm font-semibold transition-colors shrink-0"
+            >
+              <span>Discuss Your Project</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </section>
         </div>
       </main>
 

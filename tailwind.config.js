@@ -12,43 +12,34 @@ module.exports = {
         mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
       colors: {
-        void: '#030712',
-        navy: '#081525',
-        surface: '#101F30',
+        void: '#080F1E',
+        navy: '#080F1E',
+        surface: '#101B2D',
+        'surface-elevated': '#16233A',
         cyan: {
-          DEFAULT: '#00E5FF',
-          glow: 'rgba(0, 229, 255, 0.16)',
+          DEFAULT: '#00D9FF',
+          glow: 'rgba(0, 217, 255, 0.16)',
+        },
+        violet: {
+          DEFAULT: '#8B5CF6',
+          soft: 'rgba(139, 92, 246, 0.14)',
         },
         electric: {
-          DEFAULT: '#0099FF',
-          soft: 'rgba(0, 153, 255, 0.14)',
+          DEFAULT: '#00D9FF',
+          soft: 'rgba(0, 217, 255, 0.14)',
         },
         ink: '#F8FAFC',
         muted: '#94A3B8',
         success: '#10B981',
-        // Legacy aliases kept for backwards compatibility on subpages during transition
-        alabaster: '#081525',
-        hairline: 'rgba(255, 255, 255, 0.08)',
-        obsidian: '#030712',
-        charcoal: '#101F30',
-        cobalt: {
-          DEFAULT: '#0099FF',
-          dark: '#007ACC',
-          soft: 'rgba(0, 153, 255, 0.14)',
-        },
-        azure: {
-          DEFAULT: '#00E5FF',
-          light: '#00E5FF',
-          soft: 'rgba(0, 229, 255, 0.12)',
-        },
-        sage: {
-          DEFAULT: '#10B981',
-          soft: 'rgba(16, 185, 129, 0.14)',
-        },
+        // Legacy aliases kept for backwards compatibility
+        alabaster: '#080F1E',
+        hairline: 'rgba(248, 250, 252, 0.08)',
+        obsidian: '#080F1E',
+        charcoal: '#101B2D',
       },
       borderColor: {
-        subtle: 'rgba(255, 255, 255, 0.08)',
-        strong: 'rgba(255, 255, 255, 0.16)',
+        subtle: 'rgba(248, 250, 252, 0.08)',
+        strong: 'rgba(248, 250, 252, 0.16)',
       },
       animation: {
         'fade-up': 'fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
